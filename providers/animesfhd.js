@@ -1,4 +1,574 @@
-/** animesfhd - gerado a partir de src/animesfhd/ — não edite manualmente. */
-var Ye=Object.defineProperty,Xe=Object.defineProperties;var Ve=Object.getOwnPropertyDescriptors;var oe=Object.getOwnPropertySymbols;var Je=Object.prototype.hasOwnProperty,Ze=Object.prototype.propertyIsEnumerable;var ie=(e,r,n)=>r in e?Ye(e,r,{enumerable:!0,configurable:!0,writable:!0,value:n}):e[r]=n,O=(e,r)=>{for(var n in r||(r={}))Je.call(r,n)&&ie(e,n,r[n]);if(oe)for(var n of oe(r))Ze.call(r,n)&&ie(e,n,r[n]);return e},S=(e,r)=>Xe(e,Ve(r));var p=(e,r,n)=>new Promise((t,o)=>{var i=u=>{try{a(n.next(u))}catch(f){o(f)}},s=u=>{try{a(n.throw(u))}catch(f){o(f)}},a=u=>u.done?t(u.value):Promise.resolve(u.value).then(i,s);a((n=n.apply(e,r)).next())});var er=/[\u0300-\u036f]/g,rr=/[^a-z0-9]+/g;function _(e){if(typeof e!="string")throw new Error(`normalizeText espera uma string, recebeu ${typeof e}`);return e.toLowerCase().normalize("NFD").replace(er,"").replace(/&/g," e ").replace(rr," ").trim()}var T="Desconhecida",$=Object.freeze({SD:480,HD:720,FHD:1080,QHD:1440,"4K":2160,"8K":4320}),z="4K",se="CAM",ae=/^(\d{3,4})p$/,nr=["144","240","360","480","540","576","720","1080","1440","2160","4320"],tr=/\bfull hd\b/g,or=[[["4k","uhd"],z],[["8k"],I($["8K"])],[["qhd"],I($.QHD)],[["fhd","fullhd"],I($.FHD)],[["cam","ts","hdcam","hdts","telesync"],se],[["hd"],I($.HD)],[["sd"],I($.SD)]],ir=/(?:^| )(?:cam|camrip|hdcam|hdts|ts|telesync)(?: |$)/,sr=/(?:(?:\b|(?:mp4|mkv))(?:144|240|360|480|540|576|720|1080|1440|2160|4320)p|\b\d{3,4}p|\b(?:full\s*hd|hdcam|telesync|camrip|hdts|uhd|4k|8k|qhd|fhd|cam|hd|sd))\b/gi;function H(e){if(typeof e=="number"&&Number.isInteger(e)&&e>=100&&e<=9999)return I(e);if(typeof e=="string"){let r=cr(dr(_(e).replace(tr,"fullhd")));if(r)return r}throw new Error(`Qualidade n\xE3o reconhecida: ${v(e)} (esperado 3\u20134 d\xEDgitos, ex.: "1080p", ou 8K, 4K, UHD, QHD, FHD, HD, SD, CAM)`)}function j(e){if(e===z)return $["4K"];let r=typeof e=="string"&&e.match(ae);return r?Number(r[1]):null}function ue(e){if(!Array.isArray(e))throw new Error(`texts deve ser lista (recebido: ${v(e)})`);for(let r of e)if(r!=null&&typeof r!="string")throw new Error(`texts deve conter texto, null ou undefined (recebido: ${v(r)})`);for(let r of e){if(r==null)continue;let n=ar(r);if(n)return n}return T}function ar(e){if(e.trim()==="")return null;if(ir.test(_(e)))return se;let r=ur(e);if(r)return H(r);try{return H(e)}catch(n){return null}}function ur(e){let r=[...e.matchAll(new RegExp(sr.source,"gi"))];if(!r.length)return null;let n=r[r.length-1][0].replace(/^(?:mp4|mkv)/i,""),t=/(\d{3,4}p)$/i.exec(n);return t?t[1]:n}function I(e){return e===$["4K"]?z:`${e}p`}function cr(e){let r=e.map(t=>t.match(ae)).find(Boolean);if(r)return I(Number(r[1]));let n=e.find(t=>nr.includes(t));return n?I(Number(n)):fr(e,or)}function fr(e,r){let n=r.find(([t])=>t.some(o=>e.includes(o)));return n?n[1]:null}function dr(e){return e===""?[]:e.split(" ")}function v(e){return typeof e=="string"?`"${e}"`:String(e)}var c=Object.freeze({DUBBED:"Dublado",DUBBED_NON_PT_BR:"Dublado (N\xE3o PT-BR?)",SUBTITLED:"Legendado",SUBTITLED_NON_PT_BR:"Legendado (N\xE3o PT-BR?)",NON_PT_BR:"Gringo",UNKNOWN:"Idioma Desconhecido"}),G=Object.freeze(Object.values(c)),Jn=c.UNKNOWN,lr=[["dublado",c.DUBBED],["dublado nao pt br",c.DUBBED_NON_PT_BR],["por",c.DUBBED_NON_PT_BR],["portugues dialeto desconhecido",c.DUBBED_NON_PT_BR],["legendado",c.SUBTITLED],["legendado nao pt br",c.SUBTITLED_NON_PT_BR],["legendado dialeto desconhecido",c.SUBTITLED_NON_PT_BR],["nao pt br",c.NON_PT_BR],["gringo",c.NON_PT_BR],["idioma desconhecido",c.UNKNOWN]],pr=/\b(?:ingles|english|espanhol|espanol|spanish|latino|castellano|castelhano|japones|japanese|frances|francais|french|alemao|deutsch|german|italiano|italian|coreano|korean|russo|russian|mandarim|chines|chinese|turco|turca|turkce|turkish|arabe|arabic|hindi|tailandes|thai|vietnamita|vietnamese|polones|polaco|polski|polish|holandes|nederlands|dutch|sueco|sueca|svenska|swedish|dinamarques|dansk|danish|noruegues|norsk|norwegian|finlandes|suomi|finnish|grego|grega|greek|hebraico|hebrew|tcheco|checo|czech|hungaro|hungarian|romeno|romanian|ucraniano|ukrainian|persa|persian|indonesio|indonesian|malaio|malay|filipino|bengali|tamil|telugu|urdu|swahili)\b/,mr=/\b(?:ptbr|pt br|pob|brazil|brasil|brazilian|brasileiro|brasileira|br)\b/,hr=/\b(?:ptpt|pt pt|portugal|european|europeu|europeia)\b/,gr=/\b(?:portugues|portuguese)\b/,Er=/\b(?:dual|tri)\s+audio\b/;function ce(e){if(typeof e!="string")return null;let r=e.trim();if(r==="")return null;let n=_(r);if(n==="")return null;let t=lr.find(([We])=>n===We);if(t){if(t[1]===c.DUBBED)return{audio:"pt_br"};if(t[1]===c.DUBBED_NON_PT_BR)return{audio:"non_pt_br"};if(t[1]===c.SUBTITLED)return{sub:"pt_br"};if(t[1]===c.SUBTITLED_NON_PT_BR)return{sub:"non_pt_br"};if(t[1]===c.NON_PT_BR)return{foreign:!0};if(t[1]===c.UNKNOWN)return{unknown:!0}}let o=n.replace(/\b(?:brrip|bdrip|br rip|bd rip)\b/g," ").replace(/\b(dual|tri)\s+audio(?=(?:hdr|mkv|mp4|web|bluray|dublado|legendado)\b)/g,"$1 audio ").replace(/\bdublada\b/g,"dublado").replace(/\blegendada\b/g,"legendado").trim(),i=gr.test(o),s=mr.test(o),a=hr.test(o),u=pr.test(o),f=Er.test(o),l=/\b(?:dublado|dublados|dubladas|dubbed|nacional)\b/.test(o),y=l||/\b(?:dub|dublagem|dublagens)\b/.test(o)||f||/\baudio\b/.test(o)&&(s||a||i),A=/\b(?:leg|legendado|legendados|legendadas|legendagem|legendagens|legenda|legendas|sub|subbed|subtitled|subtitles?|softsub)\b/.test(o),E={};return y&&(a||i&&!s||f&&!s&&!l?E.audio="non_pt_br":E.audio="pt_br"),A&&(u&&!i&&!s&&!a?E.foreign=!0:a||i&&!s?E.sub="non_pt_br":E.sub="pt_br"),!y&&!A&&(i?a?E.audio="non_pt_br":s?E.audio="pt_br":E.audio="non_pt_br":u&&(E.foreign=!0)),Object.keys(E).length>0?E:null}function br(e){return e?e.audio==="pt_br"?c.DUBBED:e.audio==="non_pt_br"?c.DUBBED_NON_PT_BR:e.sub==="pt_br"?c.SUBTITLED:e.sub==="non_pt_br"?c.SUBTITLED_NON_PT_BR:e.foreign?c.NON_PT_BR:e.unknown?c.UNKNOWN:null:null}function fe(e){if(typeof e!="string")throw new Error(`Idioma deve ser texto (recebido: ${String(e)})`);let r=ce(e);return br(r)}function de({codes:e,texts:r=[]}={}){if(e!==void 0&&!Array.isArray(e))throw new Error("codes deve ser lista");if(!Array.isArray(r))throw new Error("texts deve ser lista");let n=[],t=[],o=!1;for(let i of r){if(typeof i!="string")continue;let s=ce(i);s&&(s.audio&&n.push(s.audio),s.sub&&t.push(s.sub),s.foreign&&(o=!0))}if(n.length>0){let i=n.includes("pt_br"),s=n.includes("non_pt_br");return s||i&&s?c.DUBBED_NON_PT_BR:c.DUBBED}if(t.length>0){let i=t.includes("pt_br"),s=t.includes("non_pt_br");return s||i&&s?c.SUBTITLED_NON_PT_BR:c.SUBTITLED}return o?c.NON_PT_BR:c.UNKNOWN}var D=Object.freeze({AUTO:"auto",GDRIVE:"gdrive",PRISM:"prism"}),C=Object.values(D).filter(e=>e!==D.AUTO),h=Object.freeze({FILE:40,FOLDER:40,TITLE:40,MESSAGE:60,CATALOG:24,PROVIDER:24,GROUP:24,RELEASE_GROUP:24,SOURCE:24,ENCODE:24,AGE:24,ITEM:24}),wr=/^(?:magnet:|torrent:\/\/)/i,yr=/^https?:\/\//i,$r=[[$["4K"],"\u{1F525}4K UHD"],[$.QHD,"\u2728 QHD"],[$.FHD,"\u{1F680} FHD"],[$.HD,"\u{1F4BF} HD"],[0,"\u{1F4A9} Baixa qualidade"]],F={addon:b,title:b,year:L,season:L,episode:L,filename:b,folderName:b,folderSize:b,source:b,encode:b,visualTags:k,audioTags:k,audioChannels:k,releaseGroup:b,bitrate:xr,duration:L,age:b,message:b},_r={[D.GDRIVE]:{header:Ir,lines:Dr},[D.PRISM]:{header:Lr,lines:Rr}},q=null,Tr=Math.random;function Ee(e,r){if(!ge(e))throw new Error(`stream deve ser objeto (recebido: ${N(e)})`);if(!ge(r))throw new Error(`stream.format deve ser objeto (recebido: ${N(r)})`);let n=["template"].concat(Object.keys(F));for(let o of Object.keys(r))if(!n.includes(o))throw new Error(`stream.format: campo desconhecido "${o}" (aceitos: ${n.join(", ")})`);let t=Nr(r.template);if(r.addon===void 0)throw new Error("stream.format.addon \xE9 obrigat\xF3rio (nome do provedor exibido)");return Or(_r[t],Ar(e,r))}function w(e,r){if(e==null||e==="")return e;let n=Array.from(e);return n.length<=r?e:`${n.slice(0,r-1).join("")}\u2026`}function le(e,r){if(e==null||e==="")return e;let n=Array.from(e);if(n.length<=r)return e;let t=Math.ceil((r-1)/2),o=r-1-t,i=n.slice(0,t).join(""),s=o>0?n.slice(-o).join(""):"";return`${i}\u2026${s}`}function Nr(e){if(pe(e,"stream.format.template",Object.values(D)),e!==D.AUTO)return e;if(typeof NUVIO_FORMATTER=="string")return pe(NUVIO_FORMATTER,"NUVIO_FORMATTER (constante de build)",C);if(q===null){let r=Math.floor(Tr()*C.length);q=C[Math.min(Math.max(r,0),C.length-1)]}return q}function pe(e,r,n){if(!n.includes(e))throw new Error(`${r} desconhecido: ${N(e)} (aceitos: ${n.join(", ")})`);return e}function Ar(e,r){let n={};for(let t of Object.keys(F))r[t]!==void 0&&(n[t]=F[t](r[t],`stream.format.${t}`));if(n.delivery=Ur(e.url),n.quality=b(e.quality,"stream.quality"),e.language===void 0||!G.includes(e.language))throw new Error(`stream.language inv\xE1lido: ${N(e.language)} (aceitos: ${G.join(", ")})`);n.language=e.language;for(let t of["size","provider"])e[t]!==void 0&&(n[t]=b(e[t],`stream.${t}`));return e.seeders!==void 0&&(n.seeders=L(e.seeders,"stream.seeders")),e.peers!==void 0&&(n.peers=L(e.peers,"stream.peers")),n}function Or(e,r){let n=e.header(r),t=he(e.lines(S(O({},r),{size:void 0,forName:!0})));return{name:t?`${n}
-${t}`:n,title:he(e.lines(r))}}function Ir(e){return`${e.addon} ${e.quality}`}function Dr(e){return[[d("\u{1F3A5}",w(e.source,h.SOURCE)),d("\u{1F39E}\uFE0F",w(e.encode,h.ENCODE)),d("\u{1F4FA}",P(e.visualTags," | ")),d("\u{1F3F7}\uFE0F",w(e.releaseGroup,h.GROUP))],[d("\u{1F3A7}",P(e.audioTags," | ")),d("\u{1F50A}",P(e.audioChannels," | "))],[be(e)],[ye(e),$e(e),e.bitrate===void 0?null:`(${_e(e.bitrate)})`,d("\u23F1\uFE0F",Te(e.duration)),we(e,"\u{1F465}"),d("\u{1F4C5}",w(e.age,h.AGE)),d("\u{1F50D}",w(e.provider,h.CATALOG))],[Sr(e)],[d("\u2139\uFE0F",w(e.message,h.MESSAGE))]]}function Rr(e){return[e.title===void 0?[]:[`\u{1F3AC} ${w(e.title,h.TITLE)}`,e.year===void 0?null:`(${e.year})`,Pr(e)],[d("\u{1F3A5}",w(e.source,h.SOURCE)),d("\u{1F4FA}",P(e.visualTags," | ")),d("\u{1F39E}\uFE0F",w(e.encode,h.ENCODE)),d("\u23F1\uFE0F",Te(e.duration))],[d("\u{1F3A7}",P(e.audioTags," | ")),d("\u{1F50A}",P(e.audioChannels," | "))],[be(e)],[ye(e),$e(e),d("\u{1F4CA}",e.bitrate===void 0?void 0:_e(e.bitrate)),we(e,"\u{1F331}")],[d("\u{1F3F7}\uFE0F",w(e.releaseGroup,h.GROUP)),d("\u{1F4E1}",w(e.provider,h.CATALOG))],[e.forName?null:`\u{1F50D}${e.addon}`],[d("\u2139\uFE0F",w(e.message,h.MESSAGE))]]}function be(e){return`\u{1F5E3}\uFE0F ${e.language}`}function we(e,r){if(e.delivery!=="P2P")return null;let n=e.seeders!==void 0?e.seeders:"?",t=e.peers!==void 0?e.peers:"?";return`${r} ${n}/${t}`}function Sr(e){if(e.filename===void 0)return null;let r=le(e.filename,h.FILE);return e.forName||e.folderName===void 0?`\u{1F4C1} ${r}`:`\u{1F4C1} ${le(e.folderName,h.FOLDER)}/${r}`}function Lr(e){let{quality:r}=e;if(r===T)return`\u2753 ${T}`;if(r==="CAM")return"\u{1F4A9} CAM";let n=j(r);if(n===null)throw new Error(`stream.quality fora do formato normalizado (recebido: "${r}"; esperado "<n>p", "4K", "CAM" ou "${T}")`);let t=$r.find(([o])=>n>=o)[1];return t.includes(r)?t:`${t} ${r}`}function ye(e){return e.delivery==="P2P"?"\u{1F9F2} P2P":"\u{1F310} HTTP"}function $e(e){return e.size===void 0?e.forName&&e.folderSize!==void 0?`\u{1F4E6} pacote ${e.folderSize}`:null:e.folderSize===void 0?`\u{1F4E6} ${e.size}`:`\u{1F4E6} ${e.size} / ${e.folderSize}`}function Pr(e){if(e.season===void 0)return null;let r=`T${me(e.season)}`;return e.episode===void 0?r:`${r}E${me(e.episode)}`}function _e(e){return e>=1e6?`${(e/1e6).toFixed(1)} Mbps`:`${Math.round(e/1e3)} Kbps`}function Te(e){if(!e)return;let r=Math.floor(e/3600),n=Math.floor(e%3600/60),t=e%60;return r>0?`${r}h:${n}m:${t}s`:`${n}m:${t}s`}function me(e){return e<10?`0${e}`:String(e)}function d(e,r){return r==null||r===""?null:`${e} ${r}`}function P(e,r){if(!e||e.length===0)return;let n=3,o=e.slice(0,n).map(i=>w(i,h.ITEM)).join(r);return e.length>n?`${o} +${e.length-n}`:o}function he(e){return e.map(r=>r.filter(Boolean).join(" ").trim()).filter(r=>r!=="").join(`
-`)}function b(e,r){if(typeof e!="string"||e.trim()==="")throw new Error(`${r} deve ser texto n\xE3o vazio (recebido: ${N(e)})`);return e.trim()}function Ur(e){if(e===void 0)throw new Error("stream.url \xE9 obrigat\xF3rio (dela sai o tipo de entrega P2P ou HTTP)");let r=b(e,"stream.url");if(wr.test(r))return"P2P";if(yr.test(r))return"HTTP";throw new Error(`stream.url deve ser http(s), magnet ou torrent:// (recebido: ${N(r)})`)}function k(e,r){if(!Array.isArray(e))throw new Error(`${r} deve ser lista de textos (recebido: ${N(e)})`);return e.map((n,t)=>b(n,`${r}[${t}]`))}function L(e,r){if(!Number.isInteger(e)||e<0)throw new Error(`${r} deve ser inteiro maior ou igual a zero (recebido: ${N(e)})`);return e}function xr(e,r){if(typeof e!="number"||!Number.isFinite(e)||e<=0)throw new Error(`${r} deve ser n\xFAmero maior que zero (recebido: ${N(e)})`);return e}function ge(e){return e!==null&&typeof e=="object"&&!Array.isArray(e)}function N(e){return typeof e=="string"?`"${e}"`:Array.isArray(e)?`[${e.map(N).join(", ")}]`:String(e)}var Br="CAM",Mr=0,Hr=-1,jr=["http:","https:"],Cr=/^magnet:/i,vr=/^magnet:\?(?:[^&]*&)*?xt=urn:btih:([^&]*)/i,zr=/^[0-9a-f]{40}$/i,Gr=/^torrent:\/\//i,qr=/^torrent:\/\/([^/?#]+)\/([^/?#]+)$/i,kr=/^[a-z2-7]{32}$/i,Fr=["url","format"],Kr=["quality","qualityHints","language","languageHints"],Ne={size:m,headers:Le,subtitles:nn,infoHash:W,provider:m,type:m,seeders:Ie,peers:Ie,behaviorHints:on},Qr=["url","language"],Ae={name:m,headers:Le},Oe={audioDelayMs:sn,audioDelayLanguage:m};function De(e){if(!U(e))throw new Error(`stream deve ser objeto com os campos do stream (recebido: ${g(e)})`);if(e.name!==void 0||e.title!==void 0)throw new Error("stream.name e stream.title v\xEAm do formatador quando h\xE1 stream.format: n\xE3o os informe");if(Q(e,Fr.concat(Object.keys(Ne),Kr),"stream"),e.format===void 0)throw new Error("stream.format \xE9 obrigat\xF3rio");if(!U(e.format))throw new Error(`stream.format deve ser objeto (recebido: ${g(e.format)})`);let r=m(e.url,"stream.url"),n=Cr.test(r),t=Gr.test(r),o=e.quality===void 0?ue(Vr(e,r)):e.quality===T?T:H(e.quality),i=e.languageHints===void 0?[]:en(e.languageHints,"stream.languageHints"),s={url:n||t?r:Se(r,"stream.url"),name:"",title:"",quality:o};K(e,s,Ne,"stream"),s.language=rn(e,i),n&&Wr(s),t&&Yr(s);let a=Ee(s,e.format);return s.name=a.name,s.title=a.title,s}function Re(e){if(!Array.isArray(e))throw new Error(`streams deve ser array (recebido: ${g(e)})`);return e.map((r,n)=>({stream:r,index:n,rank:Xr(r,`streams[${n}]`)})).sort((r,n)=>n.rank-r.rank||r.index-n.index).map(r=>r.stream)}function Wr(e){if(e.headers!==void 0)throw new Error("stream.headers n\xE3o se aplica a magnet: n\xE3o h\xE1 requisi\xE7\xE3o HTTP para receb\xEA-los");let r=e.url.match(vr);if(!r)throw new Error(`stream.url magnet sem o par\xE2metro "xt=urn:btih:<hash>" (recebido: "${e.url}")`);let n=W(r[1],"hash do magnet em stream.url");if(e.infoHash!==void 0&&e.infoHash!==n)throw new Error(`stream.infoHash "${e.infoHash}" diverge do hash do magnet "${n}"`);e.infoHash=n}function Yr(e){if(e.headers!==void 0)throw new Error("stream.headers n\xE3o se aplica a torrent://: n\xE3o h\xE1 requisi\xE7\xE3o HTTP para receb\xEA-los");let r=e.url.match(qr);if(!r||!/^\d+$/.test(r[2]))throw new Error(`stream.url torrent fora do formato "torrent://<hash>/<\xEDndice>" (recebido: "${e.url}")`);let n=W(r[1],"hash de stream.url torrent://");if(e.infoHash!==void 0&&e.infoHash!==n)throw new Error(`stream.infoHash "${e.infoHash}" diverge do hash de stream.url "${n}"`);e.url=`torrent://${n}/${Number(r[2])}`,e.infoHash=n}function Xr(e,r){if(!U(e))throw new Error(`${r} deve ser objeto (recebido: ${g(e)})`);let{quality:n}=e;if(n===Br)return Mr;if(n===T)return Hr;let t=j(n);if(t===null)throw new Error(`${r}.quality fora do formato normalizado (recebido: ${g(n)}; esperado "<n>p", "4K", "CAM" ou "${T}")`);return t}function Vr(e,r){let n=e.qualityHints===void 0?[]:Jr(e.qualityHints,"stream.qualityHints"),{format:t}=e,o=t.filename===void 0?void 0:m(t.filename,"stream.format.filename"),i=t.folderName===void 0?void 0:m(t.folderName,"stream.format.folderName");return n.concat(o,i,r)}function Jr(e,r){if(!Array.isArray(e))throw new Error(`${r} deve ser array (recebido: ${g(e)})`);return e.map((n,t)=>{if(n==null||typeof n=="string")return n;throw new Error(`${r}[${t}] deve ser texto, null ou undefined (recebido: ${g(n)})`)})}function K(e,r,n,t){for(let o of Object.keys(n))e[o]!==void 0&&(r[o]=n[o](e[o],`${t}.${o}`));return r}function Q(e,r,n){for(let t of Object.keys(e))if(!r.includes(t))throw new Error(`${n}: campo desconhecido "${t}" (aceitos: ${r.join(", ")})`)}function m(e,r){if(e===void 0)throw new Error(`${r} \xE9 obrigat\xF3rio`);if(typeof e!="string"||e.trim()==="")throw new Error(`${r} deve ser texto n\xE3o vazio (recebido: ${g(e)})`);return e.trim()}function Se(e,r){let n=m(e,r),t;try{t=new URL(n).protocol}catch(o){throw new Error(`${r} n\xE3o \xE9 URL v\xE1lida: "${n}" (${o.message})`,{cause:o})}if(!jr.includes(t))throw new Error(`${r} deve ser URL http(s) (recebido: "${n}")`);return n}var Zr=new Set(Object.values(c));function en(e,r){if(!Array.isArray(e))throw new Error(`${r} deve ser array (recebido: ${g(e)})`);return e.map((n,t)=>m(n,`${r}[${t}]`))}function rn(e,r){if(e.language!==void 0){let i=m(e.language,"stream.language");if(Zr.has(i)){if(i!==c.UNKNOWN)return i}else console.warn(`[${e.format.addon}] Idioma n\xE3o reconhecido: "${i}"; descartado, seguindo a descoberta local`)}let{format:n}=e,t=n.filename===void 0?void 0:m(n.filename,"stream.format.filename"),o=n.folderName===void 0?void 0:m(n.folderName,"stream.format.folderName");return de({texts:[t,o,...r]})}function W(e,r){let n=m(e,r);if(zr.test(n))return n.toLowerCase();throw kr.test(n)?new Error(`${r} est\xE1 em base32 ("${n}"): o provedor deve convert\xEA-lo para hexadecimal de 40 caracteres; o app falha ao iniciar o P2P com base32`):new Error(`${r} deve ser hexadecimal de 40 caracteres (recebido: "${n}")`)}function Le(e,r){if(!U(e))throw new Error(`${r} deve ser objeto (recebido: ${g(e)})`);let n={};for(let t of Object.keys(e))n[t]=m(e[t],`${r}.${t}`);return n}function nn(e,r){if(!Array.isArray(e))throw new Error(`${r} deve ser array (recebido: ${g(e)})`);return e.map((n,t)=>tn(n,`${r}[${t}]`))}function tn(e,r){if(!U(e))throw new Error(`${r} deve ser objeto (recebido: ${g(e)})`);Q(e,Qr.concat(Object.keys(Ae)),r);let n={url:Se(e.url,`${r}.url`),language:m(e.language,`${r}.language`)};return K(e,n,Ae,r)}function on(e,r){if(!U(e))throw new Error(`${r} deve ser objeto (recebido: ${g(e)})`);return Q(e,Object.keys(Oe),r),K(e,{},Oe,r)}function Ie(e,r){if(!Number.isInteger(e)||e<0)throw new Error(`${r} deve ser inteiro maior ou igual a zero (recebido: ${g(e)})`);return e}function sn(e,r){if(typeof e!="number"||!Number.isFinite(e))throw new Error(`${r} deve ser n\xFAmero (recebido: ${g(e)})`);return e}function U(e){return e!==null&&typeof e=="object"&&!Array.isArray(e)}function g(e){return typeof e=="string"?`"${e}"`:String(e)}function Y(e,r){if(typeof e!="string"||typeof r!="string")throw new Error(`titleSimilarity espera duas strings, recebeu ${typeof e} e ${typeof r}`);let n=e.trim().toLowerCase();if(n!==""&&n===r.trim().toLowerCase())return 1;let t=_(e),o=_(r);return t===""||o===""?0:t===o?1:an(t.split(" ").join(""),o.split(" ").join(""))}function an(e,r){if(e.length<2||r.length<2)return e===r?1:0;let n=new Map;for(let i of Pe(e))n.set(i,(n.get(i)||0)+1);let t=0,o=Pe(r);for(let i of o){let s=n.get(i)||0;s>0&&(n.set(i,s-1),t+=1)}return 2*t/(e.length-1+o.length)}function Pe(e){let r=[];for(let n=0;n<e.length-1;n+=1)r.push(e.slice(n,n+2));return r}var un="https://api.themoviedb.org/3",cn="pt-BR";var fn=["ko","zh","cn","ja","th"];function Ue(e){return p(this,null,function*(){let r=String(e.tmdbId).trim(),{mediaType:n}=e;if(!/^\d+$/.test(r))throw new Error(`tmdbId inv\xE1lido: "${e.tmdbId}" (esperado ID num\xE9rico do TMDB)`);if(n!=="movie"&&n!=="tv")throw new Error(`mediaType inv\xE1lido: "${n}" (esperado "movie" ou "tv")`);let t=`${un}/${n}/${r}?api_key=${encodeURIComponent(dn())}&language=${cn}&append_to_response=external_ids,alternative_titles`,o=yield fetch(t);if(!o.ok)throw new Error(`TMDB respondeu HTTP ${o.status} para ${n} ${r}`);return ln(yield o.json(),r,n)})}function dn(){let e=globalThis.TMDB_API_KEY;if(typeof e!="string"||e.trim()==="")throw new Error("TMDB_API_KEY indispon\xEDvel: o app n\xE3o forneceu a chave do TMDB ao plugin");return e.trim()}function ln(e,r,n){let t=n==="movie",o=t?e.title:e.name,i=t?e.original_title:e.original_name,s=t?e.release_date:e.first_air_date,a=e.alternative_titles&&(t?e.alternative_titles.titles:e.alternative_titles.results),u=`${n} ${r}`;if(!o||!i)throw new Error(`TMDB n\xE3o retornou t\xEDtulo para ${u}`);if(!e.external_ids)throw new Error(`TMDB n\xE3o retornou external_ids para ${u}`);if(!Array.isArray(a))throw new Error(`TMDB n\xE3o retornou alternative_titles para ${u}`);let f=(e.genres||[]).map(y=>y.id),l=e.original_language;return{tmdbId:r,mediaType:n,kind:En(n,l,f),title:o,originalTitle:i,year:s?Number(s.slice(0,4)):null,imdbId:e.external_ids.imdb_id||null,alternativeTitles:gn(a,o),romajiTitles:pn(a),seasons:t?[]:mn(e.seasons),originalLanguage:l,originCountries:e.origin_country||[],genreIds:f}}function pn(e){let r=[],n=new Set;for(let t of e){if(!t||typeof t!="object")continue;let o=typeof t.type=="string"?t.type:"";if(!/romaji|romanized/i.test(o))continue;let i=typeof t.title=="string"?t.title.trim():"";if(i==="")continue;let s=/season\s+(\d+)/i.exec(o),a=s?Number(s[1]):null,u=`${i.toLowerCase()}\0${a===null?"":a}`;n.has(u)||(n.add(u),r.push({title:i,season:a}))}return r}function mn(e){return Array.isArray(e)?e.map(r=>{let{season_number:n,episode_count:t,name:o,air_date:i}=r;if(!Number.isInteger(n)||!Number.isInteger(t))throw new Error("TMDB retornou temporada sem n\xFAmero ou contagem de epis\xF3dios");return{number:n,episodeCount:t,name:typeof o=="string"?o:"",airDate:typeof i=="string"&&i!==""?i:null,year:hn(i)}}):[]}function hn(e){return typeof e!="string"||!/^\d{4}/.test(e)?null:Number(e.slice(0,4))}function gn(e,r){let n=e.filter(t=>t.iso_3166_1==="BR").map(t=>t.title);return[...new Set(n)].filter(t=>t!==r)}function En(e,r,n){let t=n.includes(16);return t&&r==="ja"?"anime":e==="movie"?"movie":!t&&fn.includes(r)?"dorama":"series"}var bn="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",wn="pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",X=Object.freeze({"User-Agent":bn,"Accept-Language":wn}),yn="application/json",$n="application/x-www-form-urlencoded; charset=UTF-8",_n=["GET","POST"],xe=Object.freeze({page:Object.freeze(S(O({},X),{Accept:"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})),api:Object.freeze(S(O({},X),{Accept:"application/json, text/plain, */*","X-Requested-With":"XMLHttpRequest"})),player:Object.freeze(S(O({},X),{Accept:"*/*"}))});function V(e,r){return p(this,null,function*(){return(yield Me(e,r)).text()})}function J(e,r){return p(this,null,function*(){let t=yield(yield Me(e,r)).text();try{return JSON.parse(t)}catch(o){throw new Error(`Resposta n\xE3o \xE9 JSON v\xE1lido em ${e}: ${o.message}`,{cause:o})}})}function Me(n){return p(this,arguments,function*(e,r={}){let t=r.method===void 0?"GET":r.method,o=r.profile===void 0?"page":r.profile,i=r.json!==void 0,s=r.form!==void 0;if(!_n.includes(t))throw new Error(`method inv\xE1lido: "${t}" (esperado "GET" ou "POST")`);if(!Object.prototype.hasOwnProperty.call(xe,o))throw new Error(`profile inv\xE1lido: "${o}" (esperado "page", "api" ou "player")`);if(i&&s)throw new Error("Use json ou form, n\xE3o os dois na mesma requisi\xE7\xE3o");if((i||s)&&t==="GET")throw new Error('json e form exigem method "POST"');let a=O(O({},xe[o]),r.headers),u={method:t,headers:a};i&&(u.body=JSON.stringify(r.json),Be(a,yn)),s&&(u.body=new URLSearchParams(r.form).toString(),Be(a,$n));let f=yield fetch(e,u);if(!f.ok)throw new Error(`HTTP ${f.status} em ${e}`);return f})}function Be(e,r){Object.keys(e).some(t=>t.toLowerCase()==="content-type")||(e["Content-Type"]=r)}function Z(e){if(typeof e!="string")throw new Error(`HTML inv\xE1lido: ${typeof e} (esperado texto)`);let{load:r}=require("cheerio-without-node-native");return r(e)}function x(e){return e.text().replace(/\s+/g," ").trim()}var R="https://animesfhd.net",ee="AnimesFHD";var He=["dublado","legendado"];var Tn=/\/serie\/(\d+)/,Nn=/\/episod\/(\d+)/,An=/^EP\.(\d+)/i;function ve(){return p(this,null,function*(){let e=`${R}/api/home`,r=yield J(e,{profile:"api"});if(!B(r))throw new Error(`Home fora do esquema em ${e}: resposta n\xE3o \xE9 objeto`);let n=[];for(let t of["hero","recent","top","releasing","today","liked"]){let o=r[t];if(Array.isArray(o))for(let i of o)je(n,i)}if(!Array.isArray(r.carousels))throw new Error(`Home fora do esquema em ${e}: "carousels" ausente ou fora de lista`);for(let t of r.carousels)if(!(!B(t)||!Array.isArray(t.items)))for(let o of t.items)je(n,{id:o?o.series_id:null,title:o?o.series_title:null});return On(n)})}function ze(e){return p(this,null,function*(){if(!Number.isInteger(e)||e<1)throw new Error(`P\xE1gina inv\xE1lida: ${e}`);let r=`${R}/animes?page=${e}`,n=yield V(r,{profile:"page"}),t=Z(n),o=t("a.card");if(o.length===0){if(x(t("body"))==="")throw new Error(`Cat\xE1logo fora do esquema em ${r}: p\xE1gina vazia`);return[]}let i=[];for(let s=0;s<o.length;s+=1){let a=o.eq(s),u=a.attr("href")||"",f=Tn.exec(u);if(f===null)continue;let l=x(a.find("h3.card__title"));if(l==="")continue;let y=x(a.find("p.card__sub"));i.push({seriesId:f[1],title:l,year:Sn(y)})}return i})}function re(e){return p(this,null,function*(){if(typeof e!="string"||e.trim()==="")throw new Error("Ficha inv\xE1lida: ID vazio");let r=`${R}/serie/${encodeURIComponent(e)}`,n;try{n=yield V(r,{profile:"page"})}catch(a){if(/HTTP 404\b/.test(a.message))return null;throw a}let t=Z(n),o=x(t("h1").eq(0));if(o==="")throw new Error(`Ficha fora do esquema em ${r}: h1 ausente`);let i=t("#episodes-grid a.card--ep");if(i.length===0)throw new Error(`Ficha fora do esquema em ${r}: cart\xF5es EP.N ausentes`);let s=[];for(let a=0;a<i.length;a+=1){let u=i.eq(a),f=u.attr("href")||"",l=Nn.exec(f);if(l===null)continue;let y=x(u.find("h3.card__title")),A=Rn(y);A!==null&&s.push({episodeId:l[1],number:A,title:y})}if(s.length===0)throw new Error(`Ficha fora do esquema em ${r}: nenhum EP.N leg\xEDvel`);return{title:o,episodes:s}})}function ne(e){return p(this,null,function*(){if(typeof e!="string"||e.trim()==="")throw new Error("Epis\xF3dio inv\xE1lido: ID vazio");let r=`${R}/api/episodes/${encodeURIComponent(e)}`,n=yield J(r,{profile:"api"});if(!B(n))throw new Error(`Epis\xF3dio fora do esquema em ${r}: resposta n\xE3o \xE9 objeto`);if(!Array.isArray(n.versions))throw new Error(`Epis\xF3dio fora do esquema em ${r}: "versions" ausente ou fora de lista`);let t=n.versions.map((i,s)=>In(i,`versions[${s}]`,r)),o=n.sources===void 0?[]:n.sources;if(!Array.isArray(o))throw new Error(`Epis\xF3dio fora do esquema em ${r}: "sources" fora de lista`);return{versions:t,sources:o.map((i,s)=>Dn(i,`sources[${s}]`,r))}})}function je(e,r){if(!B(r))return;let n=r.id===void 0||r.id===null?"":String(r.id).trim(),t=typeof r.title=="string"?r.title.trim():"";n===""||t===""||e.push({seriesId:n,title:t,year:Number.isInteger(r.year)?r.year:null})}function On(e){let r=new Set,n=[];for(let t of e)r.has(t.seriesId)||(r.add(t.seriesId),n.push(t));return n}function In(e,r,n){if(!B(e))throw new Error(`Epis\xF3dio fora do esquema em ${n}: ${r} n\xE3o \xE9 objeto`);let t=Ce(e.series_id),o=M(e.audio),i=Ce(e.first_episode_id);if(t===null||o===null||i===null)throw new Error(`Epis\xF3dio fora do esquema em ${n}: ${r} sem series_id/audio/first_episode_id`);if(!Number.isInteger(e.episode_count)||e.episode_count<1)throw new Error(`Epis\xF3dio fora do esquema em ${n}: ${r}.episode_count inv\xE1lido`);return{seriesId:t,season:Number.isInteger(e.season)?e.season:0,audio:o.toLowerCase(),episodeCount:e.episode_count,firstEpisodeId:i}}function Dn(e,r,n){if(!B(e))throw new Error(`Epis\xF3dio fora do esquema em ${n}: ${r} n\xE3o \xE9 objeto`);let t=M(e.url),o=M(e.audio);if(t===null||o===null)throw new Error(`Epis\xF3dio fora do esquema em ${n}: ${r} sem url/audio`);return{label:M(e.label)||"Player",audio:o.toLowerCase(),url:t}}function Rn(e){let r=An.exec(e);if(r===null)return null;let n=Number(r[1]);return Number.isInteger(n)&&n>=1?n:null}function Sn(e){let r=/(?:^|[^0-9])((?:19|20)\d{2})(?:[^0-9]|$)/.exec(e);return r===null?null:Number(r[1])}function M(e){if(typeof e!="string")return null;let r=e.trim();return r===""?null:r}function Ce(e){return typeof e=="number"&&Number.isFinite(e)?String(e):M(e)}function B(e){return e!==null&&typeof e=="object"&&!Array.isArray(e)}function Ge(){return He.slice()}function Fe(e,r){return p(this,null,function*(){if(e.mediaType!=="tv")return[];let n=Un(e),t=yield Ue(e),o=yield xn(t);if(o===null)return[];let i=yield ne(o.episodes[0].episodeId);if(i.versions.length===0)throw new Error("Epis\xF3dio inicial sem vers\xF5es sazonais");let s=jn(t.seasons,n.season,n.episode),a=[],u=[];for(let l of Ge()){let y=Cn(i.versions,l,s);if(y!==null)try{a.push(...yield vn(y,l,t,n))}catch(A){u.push(`${l}: ${A.message}`),console.warn(`[${r}] Op\xE7\xE3o ${l} descartada: ${te(A.message)}`)}}let f=Gn(a);if(f.length>0)return f;if(u.length>0)throw new Error(`Nenhuma op\xE7\xE3o produziu stream: ${u.map(te).join("; ")}`);return[]})}function Un(e){let{season:r,episode:n}=e;if(!Number.isInteger(r)||r<1||!Number.isInteger(n)||n<1)throw new Error(`S\xE9rie sem temporada/epis\xF3dio v\xE1lidos: season=${r} episode=${n}`);return{season:r,episode:n}}function xn(e){return p(this,null,function*(){let r=new Set,n=yield ve(),t=yield qe(n,e,r);if(t!==null)return t;for(let o=1;o<=12;o+=1){let i=yield ze(o),s=yield qe(i,e,r);if(s!==null)return s;if(i.length===0)break}return null})}function qe(e,r,n){return p(this,null,function*(){let t=e.map(o=>({candidate:o,score:Bn(o,r)})).filter(o=>o.score!==null).sort((o,i)=>i.score-o.score);for(let{candidate:o}of t){if(n.size>=4)break;if(n.has(o.seriesId))continue;n.add(o.seriesId);let i=yield re(o.seriesId);if(i!==null&&Mn(i.title,r))return i}return null})}function Bn(e,r){let n=Ke(r),t=0;for(let o of n)t=Math.max(t,Y(e.title,o));return t<.8?null:e.year!==null&&r.year!==null&&e.year===r.year?t+.05:t}function Mn(e,r){let n=Hn(e);return n===""?!1:Ke(r).some(t=>_(n)===_(t)?!0:Y(n,t)>=.8)}function Hn(e){return e.replace(/\s*[-–—]\s*\d+\s*[ªa]\s*temporada.*$/i,"").replace(/\s+/g," ").trim()}function Ke(e){return[e.title,e.originalTitle,...e.alternativeTitles||[],...(e.romajiTitles||[]).map(r=>r.title)].filter(r=>typeof r=="string"&&r.trim()!=="")}function jn(e,r,n){let t=0;for(let o of e||[])o.number>0&&o.number<r&&(t+=o.episodeCount);return t+n}function Cn(e,r,n){let t=e.filter(i=>i.audio===r).sort((i,s)=>i.season-s.season||i.seriesId.localeCompare(s.seriesId)),o=1;for(let i of t){let s=o+i.episodeCount-1;if(n>=o&&n<=s)return{version:i,local:n-o+1};o=s+1}return null}function vn(e,r,n,t){return p(this,null,function*(){let o=yield re(e.version.seriesId);if(o===null)return[];let i=o.episodes.find(f=>f.number===e.local);if(i===void 0)return[];let s=yield ne(i.episodeId),a=[],u=[];for(let f of s.sources)try{a.push(zn(f,n,t,e.local,r))}catch(l){u.push(`${f.label}: ${l.message}`),console.warn(`[${ee}] Fonte ${f.label} descartada: ${te(l.message)}`)}if(a.length>0)return a;if(u.length>0)throw new Error(`Nenhuma fonte produziu stream: ${u.join("; ")}`);return[]})}function zn(e,r,n,t,o){let i=new URL(e.url,R).href;if(!/^https?:\/\//i.test(i))throw new Error("Fonte com URL fora de HTTP(S)");let s={template:D.AUTO,addon:ee,title:r.title,season:n.season,episode:n.episode};r.year!==null&&(s.year=r.year);let a=fe(e.audio||o),u={url:i,format:s,type:"hls",provider:e.label,languageHints:[e.audio,o,e.label]};return a!==null&&(u.language=a),De(u)}function Gn(e){let r=new Set,n=[];for(let t of e){let o=`${t.url}\0${t.language||""}`;r.has(o)||(r.add(o),n.push(t))}return n}function te(e){return String(e).replace(/https?:\/\/\S+/gi,"[url]").replace(/\b[a-f0-9]{32,}\b/gi,"[hash]")}var Qe="AnimesFHD",qn=/^[1-9]\d*$/;function kn(e,r,n,t){let o=String(e).trim();if(!qn.test(o))throw new Error(`Entrada: ID do TMDB inv\xE1lido: ${e}`);if(r!=="movie"&&r!=="tv")throw new Error(`Entrada: tipo de m\xEDdia inv\xE1lido: "${r}" (esperado "movie" ou "tv")`);if(r==="tv"&&(!Number.isInteger(n)||n<1||!Number.isInteger(t)||t<1))throw new Error(`Entrada: s\xE9rie sem temporada/epis\xF3dio v\xE1lidos: temporada=${n}, epis\xF3dio=${t}`);return{tmdbId:o,mediaType:r,season:r==="tv"?n:null,episode:r==="tv"?t:null}}function Fn(e,r,n,t){return p(this,null,function*(){try{let o=kn(e,r,n,t);if(o.mediaType!=="tv")return[];let i=yield Fe(o,Qe);return Re(i)}catch(o){return console.error(`[${Qe}] Falha em ${r} ${e}: ${Kn(o.message)}`),[]}})}function Kn(e){return String(e).replace(/https?:\/\/\S+/gi,"[url]").replace(/\b[a-f0-9]{32,}\b/gi,"[hash]")}module.exports={getStreams:Fn};
+// AnimesFHD — provider do Nuvio (REESCRITA ENXUTA).
+//
+// Site: https://animesfhd.net/ (PT-BR, animes, dublado e legendado).
+// Sem login para navegar, sem captcha. Fluxo adaptado do provider
+// animesfhd.js do Kamirama (Kamirama-Plugin) — que nunca foi registrado
+// no manifest dele — reescrito do zero porque o bundle original
+// (~2.800 linhas minificadas) não era viável no Nuvio:
+//   1. TMDB (chave do app) -> título PT-BR + original + alternativos.
+//   2. Busca: primeiro os carrosséis do GET /api/home (1 fetch);
+//      se não casar, varre /animes?page=N com LIMITE de 12 páginas
+//      (em lotes paralelos de 4, para no primeiro match >= 85).
+//      A busca por API NÃO funciona: /api/animes/pesquisar dá 401
+//      ("Você precisa estar conectado.") — nunca usar.
+//   3. Episódios: GET /serie/<series_id> -> primeiro card
+//      /episod/<id> -> GET /api/episodes/<id> -> versions[] traz
+//      TODAS as versões (temporada, áudio, episode_count e
+//      first_episode_id). O id do episódio é
+//      first_episode_id + (nº - 1) (sequencial, confirmado ao vivo).
+//      Uma entrada no catálogo destrava todas as temporadas/áudios.
+//   4. Stream: GET /api/episodes/<id> -> sources[] com URL relativa
+//      /api/v/sX?source=<id> (backends s2/s3/s4/s5/s6/s11). Cada fonte
+//      é provada com fetch + Range (só entra o que responde mídia).
+//      Dublado e legendado são devolvidos juntos.
+//
+// Limitações conhecidas (2026-11-10):
+// - O backend s5 está fora do ar (502): títulos que só têm fonte s5
+//   (ex.: Naruto) devolvem [] até ele voltar — o provider prova e
+//   descarta, não é bug de busca. Demon Slayer e One Piece usam s6
+//   e funcionam (HLS 200).
+// - Só séries (supportedTypes ["tv"]): filmes não casam com o
+//   catálogo e não são implementados.
+// - O site divide temporadas longas (ex.: Naruto em 4 temporadas de
+//   52/52/54/61 eps). O provider casa a temporada do TMDB com a do
+//   site e, se não casar, tenta o nº global do episódio (soma das
+//   temporadas anteriores no TMDB).
+//
+// Validado 2026-11-10 (VM, ao vivo, arquivo executado de verdade):
+// - Demon Slayer s1e1: 2 streams (Dublado + Legendado 720p, HLS 200),
+//   em 7,2 s.
+// - One Piece s1e1: 2 streams (Dublado + Legendado 720p, HLS 200),
+//   em 10,0 s.
+// - Naruto s1e1 e s1e2: [] (fontes s5 dão 502 — backend fora do ar;
+//   a busca encontra o título e as fontes; o probe descarta). 7,6 s
+//   e 5,9 s. Se o s5 voltar, Naruto resolve sem mudar código.
+// - Inexistente: [], em 1,4 s.
+// Nenhuma chamada passou de ~10 s (limite prático ~20 s).
+// Teste no Nuvio (celular do Davi) ainda pendente.
+
+const MAIN_URL = 'https://animesfhd.net';
+const TMDB_API_URL = 'https://api.themoviedb.org/3';
+const UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36';
+const MAX_CATALOG_PAGES = 12;
+const CATALOG_BATCH = 4;
+const MAX_STREAMS = 3;
+const PROBE_TIMEOUT_MS = 8000;
+
+function headers(referer) {
+  const h = { 'User-Agent': UA };
+  if (referer) h.Referer = referer;
+  return h;
+}
+
+async function fetchText(url, options) {
+  const res = await fetch(url, options || {});
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' em ' + url);
+  return res.text();
+}
+
+async function fetchJson(url, options) {
+  const res = await fetch(url, options || {});
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' em ' + url);
+  return res.json();
+}
+
+// Corrida com timeout (o setTimeout pode não existir no sandbox).
+function withTimeout(promise, ms, fallback) {
+  if (typeof setTimeout !== 'function') return promise;
+  return Promise.race([
+    promise,
+    new Promise((resolve) => setTimeout(() => resolve(fallback), ms)),
+  ]);
+}
+
+function normalize(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
+function words(s) {
+  const n = normalize(s);
+  return n ? n.split(' ') : [];
+}
+
+// Dice (bigramas de caracteres) entre duas strings normalizadas.
+function dice(a, b) {
+  const x = normalize(a).replace(/ /g, '');
+  const y = normalize(b).replace(/ /g, '');
+  if (!x || !y) return 0;
+  if (x === y) return 1;
+  const bg = (s) => {
+    const out = [];
+    for (let i = 0; i < s.length - 1; i++) out.push(s.slice(i, i + 2));
+    return out;
+  };
+  const bx = bg(x);
+  const by = bg(y);
+  const setY = {};
+  by.forEach((g) => { setY[g] = (setY[g] || 0) + 1; });
+  let shared = 0;
+  bx.forEach((g) => { if (setY[g]) { shared++; setY[g]--; } });
+  return (2 * shared) / (bx.length + by.length);
+}
+
+// 0-100. Subconjunto de palavras = 85 - 5 por palavra extra;
+// exato = 100; senão Dice.
+function scoreTitle(query, candidate) {
+  const nq = normalize(query);
+  const nc = normalize(candidate);
+  if (!nq || !nc) return 0;
+  if (nc === nq) return 100;
+  const qw = words(nq);
+  const cw = words(nc);
+  const qset = {};
+  qw.forEach((w) => { qset[w] = true; });
+  const cset = {};
+  cw.forEach((w) => { cset[w] = true; });
+  const qInC = qw.every((w) => cset[w]);
+  const cInQ = cw.every((w) => qset[w]);
+  let score;
+  if (qInC || cInQ) {
+    let extra = 0;
+    qw.forEach((w) => { if (!cset[w]) extra++; });
+    cw.forEach((w) => { if (!qset[w]) extra++; });
+    score = 85 - 5 * extra;
+  } else {
+    score = dice(nq, nc) * 100;
+  }
+  return Math.max(0, Math.min(100, score));
+}
+
+function bestScore(queries, title) {
+  let best = 0;
+  for (const q of queries) best = Math.max(best, scoreTitle(q, title));
+  return best;
+}
+
+// ---------------------------------------------------------------------------
+// TMDB (chave do app). Sem a chave, não há como buscar o título.
+// ---------------------------------------------------------------------------
+
+async function tmdbRecord(tmdbId) {
+  const key = globalThis.TMDB_API_KEY;
+  if (!key) return null;
+  const k = encodeURIComponent(key);
+  const base = TMDB_API_URL + '/tv/' + tmdbId;
+  const [pt, en, alt] = await Promise.all([
+    fetchJson(base + '?language=pt-BR&api_key=' + k, { headers: headers() }).catch(() => null),
+    fetchJson(base + '?language=en-US&api_key=' + k, { headers: headers() }).catch(() => null),
+    fetchJson(base + '/alternative_titles?api_key=' + k, { headers: headers() }).catch(() => null),
+  ]);
+  if ((!pt || pt.success === false) && (!en || en.success === false)) return null;
+  const titles = [];
+  const add = (t) => { if (t && titles.indexOf(t) < 0) titles.push(t); };
+  const rec = pt || en;
+  add(rec.name);
+  add(rec.original_name);
+  add(en && en.name);
+  add(en && en.original_name);
+  if (alt && Array.isArray(alt.results)) {
+    alt.results.forEach((r) => add(r.title));
+  }
+  // Parte após ":" ou "-" (ex.: "Demon Slayer: Kimetsu no Yaiba"
+  // -> "Kimetsu no Yaiba", que é o título do site).
+  const main = rec.name || rec.original_name || '';
+  const tail = main.split(/[:\-–—]/).pop().trim();
+  if (tail && tail !== main) add(tail);
+  return {
+    titles: titles,
+    seasons: Array.isArray(rec.seasons) ? rec.seasons : [],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Busca no site.
+// ---------------------------------------------------------------------------
+
+// Candidatos dos carrosséis de /api/home (1 fetch; títulos populares
+// costumam estar aqui e a varredura do catálogo é evitada).
+async function homeCandidates() {
+  let data;
+  try {
+    data = await withTimeout(
+      fetchJson(MAIN_URL + '/api/home', { headers: headers() }),
+      10000,
+      null
+    );
+  } catch (_) {
+    return [];
+  }
+  if (!data || typeof data !== 'object') return [];
+  const out = [];
+  const seen = {};
+  const push = (item) => {
+    if (!item) return;
+    const id = String(item.series_id || item.id || '');
+    const title = item.series_title || item.title || '';
+    if (!id || !title || seen[id]) return;
+    seen[id] = true;
+    out.push({
+      seriesId: id,
+      title: title,
+      audio: String(item.audio || item.category || '').toLowerCase(),
+      season: Number(item.season) || 0,
+    });
+  };
+  const buckets = [];
+  if (Array.isArray(data.carousels)) {
+    data.carousels.forEach((c) => { if (Array.isArray(c.items)) buckets.push(c.items); });
+  }
+  ['recent', 'releasing', 'today', 'hero', 'liked'].forEach((k) => {
+    if (Array.isArray(data[k])) buckets.push(data[k]);
+  });
+  if (data.top && typeof data.top === 'object') {
+    Object.keys(data.top).forEach((k) => {
+      if (Array.isArray(data.top[k])) buckets.push(data.top[k]);
+    });
+  }
+  buckets.forEach((list) => list.forEach(push));
+  return out;
+}
+
+// Uma página do catálogo: cards /serie/<id> com <h3> de título e
+// marcador de áudio no texto do card.
+function parseCatalogPage(html) {
+  const out = [];
+  const re = /<a[^>]*href="\/serie\/(\d+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const inner = m[2];
+    const h3 = inner.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i);
+    const rawTitle = h3 ? h3[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+    if (!rawTitle) continue;
+    const text = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const audio = /dublado/i.test(text) ? 'dublado' : /legendado/i.test(text) ? 'legendado' : '';
+    out.push({ seriesId: m[1], title: rawTitle, audio: audio, season: 0 });
+  }
+  return out;
+}
+
+async function scanCatalogBatch(start, queries) {
+  const pages = [];
+  for (let p = start; p < start + CATALOG_BATCH && p <= MAX_CATALOG_PAGES; p++) {
+    pages.push(p);
+  }
+  const htmls = await Promise.all(pages.map((p) =>
+    withTimeout(
+      fetchText(MAIN_URL + '/animes?page=' + p, { headers: headers() }),
+      10000,
+      ''
+    ).catch(() => '')
+  ));
+  const out = [];
+  htmls.forEach((html) => {
+    parseCatalogPage(html).forEach((c) => {
+      c.score = bestScore(queries, c.title);
+      if (c.score >= 60) out.push(c);
+    });
+  });
+  return out;
+}
+
+// Busca: a home (1 fetch, títulos em destaque) roda em paralelo com
+// o primeiro lote do catálogo; se a home casar (>= 85), a varredura
+// para. Senão, os lotes seguintes do catálogo (teto 12 páginas).
+async function searchSite(queries) {
+  const seen = {};
+  const collect = (list) => {
+    const out = [];
+    list.forEach((c) => {
+      if (seen[c.seriesId]) return;
+      seen[c.seriesId] = true;
+      if (c.score >= 60) out.push(c);
+    });
+    return out;
+  };
+  const homeP = homeCandidates().then((list) => {
+    list.forEach((c) => { c.score = bestScore(queries, c.title); });
+    return collect(list).filter((c) => c.score >= 85);
+  });
+  const batch1P = scanCatalogBatch(1, queries).then(collect);
+  const [homeHits, batch1] = await Promise.all([homeP, batch1P]);
+  if (homeHits.length > 0) return homeHits;
+  let found = batch1;
+  if (found.some((c) => c.score >= 85)) {
+    found.sort((a, b) => b.score - a.score);
+    return found;
+  }
+  for (let start = 1 + CATALOG_BATCH; start <= MAX_CATALOG_PAGES; start += CATALOG_BATCH) {
+    const batch = await scanCatalogBatch(start, queries).then(collect);
+    found = found.concat(batch);
+    if (batch.some((c) => c.score >= 85)) break;
+  }
+  found.sort((a, b) => b.score - a.score);
+  return found;
+}
+
+// ---------------------------------------------------------------------------
+// Episódios.
+// ---------------------------------------------------------------------------
+
+// Primeiro card /episod/<id> da página da série (ep 1 da versão).
+async function seriesFirstEpisode(seriesId) {
+  let html;
+  try {
+    html = await withTimeout(
+      fetchText(MAIN_URL + '/serie/' + seriesId, { headers: headers(MAIN_URL + '/') }),
+      10000,
+      ''
+    );
+  } catch (_) {
+    return null;
+  }
+  const m = String(html || '').match(/\/episod\/(\d+)"/);
+  return m ? m[1] : null;
+}
+
+async function episodeData(episodeId) {
+  try {
+    return await withTimeout(
+      fetchJson(MAIN_URL + '/api/episodes/' + episodeId, { headers: headers() }),
+      10000,
+      null
+    );
+  } catch (_) {
+    return null;
+  }
+}
+
+// versions[] -> id do episódio pedido por áudio. Primeiro o casamento
+// direto (temporada + nº dentro da temporada); se não existir, o nº
+// global do episódio (soma das temporadas anteriores no TMDB).
+function resolveEpisodeIds(versions, season, episode, globalEpisode) {
+  const byAudio = { dublado: null, legendado: null };
+  const list = Array.isArray(versions) ? versions : [];
+  const normAudio = (a) => String(a || '').toLowerCase().indexOf('dub') >= 0 ? 'dublado' : 'legendado';
+  const pick = (epNum, useGlobal) => {
+    const res = { dublado: null, legendado: null };
+    list.forEach((v) => {
+      const audio = normAudio(v.audio);
+      if (res[audio]) return;
+      const first = Number(v.first_episode_id) || 0;
+      const count = Number(v.episode_count) || 0;
+      if (!first || !count) return;
+      if (!useGlobal) {
+        if (Number(v.season) !== season) return;
+        if (episode < 1 || episode > count) return;
+        res[audio] = String(first + episode - 1);
+      } else {
+        // Faixa global desta versão (temporadas ordenadas por nº).
+        let start = 1;
+        const ordered = list
+          .filter((x) => normAudio(x.audio) === audio)
+          .sort((a, b) => (Number(a.season) || 0) - (Number(b.season) || 0));
+        for (const x of ordered) {
+          const c = Number(x.episode_count) || 0;
+          if (x === v) break;
+          start += c;
+        }
+        if (epNum >= start && epNum < start + count) {
+          res[audio] = String(first + (epNum - start));
+        }
+      }
+    });
+    return res;
+  };
+  const direct = pick(episode, false);
+  if (direct.dublado || direct.legendado) return direct;
+  if (globalEpisode && globalEpisode !== episode) return pick(globalEpisode, true);
+  return byAudio;
+}
+
+// ---------------------------------------------------------------------------
+// Probe de mídia (mesma ideia do ve() do Kamirama): fetch + Range,
+// só aceita o que responde mídia de verdade.
+// ---------------------------------------------------------------------------
+
+function bodyKind(text, contentType) {
+  const head = String(text || '').replace(/^\uFEFF?\s*/, '').slice(0, 320);
+  if (/^#EXTM3U\b/i.test(head)) return 'hls';
+  if (/^<\?xml[^>]*>\s*<MPD\b|^<MPD\b/i.test(head)) return 'dash';
+  if (/^.{0,32}ftyp/s.test(head)) return 'mp4';
+  const ct = String(contentType || '').split(';')[0].trim().toLowerCase();
+  if (/^(video|audio)\//.test(ct)) return 'mp4';
+  if (/mpegurl/.test(ct)) return 'hls';
+  if (/dash\+xml/.test(ct)) return 'dash';
+  return '';
+}
+
+function isNotMedia(text, contentType) {
+  const ct = String(contentType || '').split(';')[0].trim().toLowerCase();
+  if (/^(image|font)\//.test(ct)) return true;
+  if (/^text\/(html|css|javascript|xml)$/.test(ct)) return true;
+  if (/^application\/(json|ld\+json|javascript|xml)$/.test(ct)) return true;
+  const head = String(text || '').replace(/^\uFEFF?\s*/, '').slice(0, 320);
+  return /^(<!doctype\s+html|<html\b|<head\b|<body\b|<script\b|\{\s*["{]|\[\s*\{|not\s+found\b|access\s+denied\b|forbidden\b|error\b)/i.test(head);
+}
+
+function qualityFromMaster(master) {
+  let maxH = 0;
+  String(master || '').split('\n').forEach((line) => {
+    const r = line.match(/RESOLUTION=\d+x(\d+)/);
+    if (r) maxH = Math.max(maxH, parseInt(r[1], 10));
+  });
+  if (maxH >= 2160) return '2160p';
+  if (maxH >= 1080) return '1080p';
+  if (maxH >= 720) return '720p';
+  if (maxH > 0) return '480p';
+  return '720p';
+}
+
+function qualityFromUrl(url) {
+  const m = String(url || '').match(/(?:^|[^0-9])(2160|1440|1080|720|480|360|240)p?(?:[^0-9]|$)/i);
+  return m ? m[1] + 'p' : '720p';
+}
+
+async function probeSource(url, referer) {
+  let res;
+  try {
+    res = await withTimeout(
+      fetch(url, {
+        headers: Object.assign(headers(referer), { Range: 'bytes=0-1023' }),
+      }),
+      PROBE_TIMEOUT_MS,
+      null
+    );
+  } catch (_) {
+    return null;
+  }
+  if (!res || !res.ok) return null;
+  const ct = res.headers ? String(res.headers.get('content-type') || '') : '';
+  let text = '';
+  try {
+    text = await withTimeout(res.text(), 5000, '');
+  } catch (_) {
+    return null;
+  }
+  if (isNotMedia(text, ct)) return null;
+  const kind = bodyKind(text, ct);
+  if (!kind) return null;
+  let quality = qualityFromUrl(url);
+  if (kind === 'hls') {
+    // Master completa para medir a resolução máxima.
+    try {
+      const master = await withTimeout(
+        fetchText(url, { headers: headers(referer) }),
+        10000,
+        ''
+      );
+      if (master && master.indexOf('#EXTM3U') === 0) quality = qualityFromMaster(master);
+    } catch (_) {
+      // Fica a qualidade padrão; o stream já provou ser HLS.
+    }
+  }
+  return { kind: kind, quality: quality };
+}
+
+function absoluteUrl(url) {
+  let u = String(url || '').trim();
+  if (!u) return '';
+  if (/^https?:\/\//i.test(u)) return u;
+  if (u.indexOf('//') === 0) return 'https:' + u;
+  if (u.charAt(0) === '/') return MAIN_URL + u;
+  return MAIN_URL + '/' + u;
+}
+
+function audioLabel(audio) {
+  return audio === 'dublado' ? 'Dublado' : 'Legendado';
+}
+
+async function getStreams(tmdbId, mediaType, season, episode) {
+  try {
+    if (mediaType !== 'tv') return [];
+    const s = Number(season) || 1;
+    const e = Number(episode) || 1;
+    const id = String(tmdbId || '').trim();
+    if (!/^\d+$/.test(id)) return [];
+
+    const rec = await tmdbRecord(id);
+    if (!rec || rec.titles.length === 0) return [];
+    const queries = rec.titles;
+
+    // Nº global do episódio (para o fallback de temporadas divididas).
+    let globalEp = e;
+    if (s > 1 && rec.seasons.length > 0) {
+      let sum = 0;
+      rec.seasons.forEach((sn) => {
+        if (sn.season_number > 0 && sn.season_number < s) {
+          sum += Number(sn.episode_count) || 0;
+        }
+      });
+      globalEp = sum + e;
+    }
+
+    // 1) Carrosséis da home (em paralelo com o 1º lote do catálogo);
+    // 2) varredura do catálogo (teto 12 págs).
+    let candidates = await searchSite(queries);
+    if (candidates.length === 0) return [];
+    candidates.sort((a, b) => (b.score || 0) - (a.score || 0));
+
+    // Tenta os 2 melhores candidatos. O segundo só é tentado se o
+    // primeiro não resolveu nenhum id de episódio (título errado):
+    // se os ids resolveram mas as fontes estão mortas (ex.: s5 502),
+    // outro candidato do mesmo título cairia no mesmo backend.
+    const results = [];
+    const tried = candidates.slice(0, 2);
+    for (const cand of tried) {
+      if (results.length >= MAX_STREAMS) break;
+      const firstEp = await seriesFirstEpisode(cand.seriesId);
+      if (!firstEp) continue;
+      const data = await episodeData(firstEp);
+      if (!data) continue;
+      const ids = resolveEpisodeIds(data.versions, s, e, globalEp);
+      const jobs = [];
+      if (ids.dublado) jobs.push({ audio: 'dublado', epId: ids.dublado });
+      if (ids.legendado) jobs.push({ audio: 'legendado', epId: ids.legendado });
+      if (jobs.length === 0) continue;
+      const settled = await Promise.all(jobs.map(async (job) => {
+        const epData = await episodeData(job.epId);
+        const sources = (epData && Array.isArray(epData.sources)) ? epData.sources : [];
+        const out = [];
+        for (const src of sources) {
+          if (!src || !src.url) continue;
+          const url = absoluteUrl(src.url);
+          if (!/^https:\/\//i.test(url)) continue;
+          const referer = MAIN_URL + '/episod/' + job.epId;
+          const probed = await probeSource(url, referer);
+          if (!probed) continue;
+          out.push({
+            name: 'AnimesFHD',
+            title: audioLabel(job.audio) + ' ' + probed.quality,
+            url: url,
+            quality: probed.quality,
+            headers: { Referer: referer, 'User-Agent': UA },
+          });
+          if (out.length >= 2) break;
+        }
+        return out;
+      }));
+      settled.forEach((list) => list.forEach((st) => {
+        if (results.length < MAX_STREAMS && !results.some((r) => r.url === st.url)) {
+          results.push(st);
+        }
+      }));
+      // Ids resolvidos: este era o título certo. Não adianta tentar
+      // outro candidato do mesmo título (mesmos backends).
+      break;
+    }
+    return results;
+  } catch (error) {
+    console.error('[AnimesFHD] Erro:', error && error.message ? error.message : error);
+    return [];
+  }
+}
+
+module.exports = { getStreams };
+
+// Exportado só para testes em Node (não usado pelo Nuvio).
+module.exports._test = { normalize, scoreTitle, parseCatalogPage, resolveEpisodeIds };
